@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb; /* Professional Blue */
+            --primary-hover: #1d4ed8;
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --focus-ring: rgba(37, 99, 235, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+                        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        /* Modern Segmented Control Tabs */
+        .tabs {
+            display: flex;
+            background: #f9fafb;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tabs button.active {
+            background: white;
+            color: var(--text-main);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+
+        h3 {
+            margin-bottom: 24px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Clean Input Styles */
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Primary Action Button */
+        button.register-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+            margin-top: 8px;
+        }
+
+        button.register-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button.register-btn:active {
+            transform: translateY(0);
+        }
+
+        /* User List Styling */
+        #usersList {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* Custom Scrollbar for list */
+        #usersList::-webkit-scrollbar {
+            width: 4px;
+        }
+        #usersList::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 4px;
+        }
+
+        .user-card {
+            background: white;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+        }
+
+        .user-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 500px) {
+            .container {
+                width: 90%;
+                padding: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tabs">
+        <button id="signupTab" class="active" onclick="showSignup()">Sign Up</button>
+        <button id="usersTab" onclick="showUsers()">Database</button>
+    </div>
+
+    <div class="content">
+
+        <div id="signupSection">
+            <h3>Get Started</h3>
+
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="email" id="email" placeholder="work@email.com">
+            <input type="text" id="contact" placeholder="Mobile Number">
+            <input type="password" id="password" placeholder="Set Password">
+
+            <button class="register-btn" onclick="registerUser()">Create Account</button>
+        </div>
+
+        <div id="usersSection" class="hidden">
+            <h3>System Users</h3>
+            <div id="usersList"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// --- LOGIC REMAINS EXACTLY THE SAME ---
+
+const backendURL = "http://localhost:5000";
+
+function showSignup() {
+    document.getElementById("signupSection").classList.remove("hidden");
+    document.getElementById("usersSection").classList.add("hidden");
+
+    document.getElementById("signupTab").classList.add("active");
+    document.getElementById("usersTab").classList.remove("active");
+}
+
+function showUsers() {
+    document.getElementById("signupSection").classList.add("hidden");
+    document.getElementById("usersSection").classList.remove("hidden");
+
+    document.getElementById("signupTab").classList.remove("active");
+    document.getElementById("usersTab").classList.add("active");
+
+    loadUsers();
+}
+
+async function registerUser() {
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const contact = document.getElementById("contact").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!name || !email || !contact || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    const user = {
+        name: name,
+        email: email,
+        contact: contact,
+        password: password
+    };
+
+    // Added visual feedback during fetch
+    const btn = document.querySelector('.register-btn');
+    const originalText = btn.innerText;
+    btn.innerText = "Processing...";
+    btn.disabled = true;
+
+    try {
+        await fetch(backendURL + "/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(user)
+        });
+
+        alert("Registered Successfully!");
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("password").value = "";
+
+        showUsers();
+    } catch (e) {
+        alert("Error connecting to server");
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+}
+
+async function loadUsers() {
+
+    const usersList = document.getElementById("usersList");
+    usersList.innerHTML = "<div style='text-align:center; color: #6b7280; padding: 20px;'>Loading data...</div>";
+
+    try {
+        const response = await fetch(backendURL + "/users");
+        const users = await response.json();
+
+        usersList.innerHTML = "";
+
+        users.forEach(user => {
+
+            const card = document.createElement("div");
+            card.className = "user-card";
+
+            card.innerHTML = `
+                <div class="user-name">${user.name || "No Name"}</div>
+                <div class="user-email">${user.email}</div>
+            `;
+
+            usersList.appendChild(card);
+        });
+    } catch (e) {
+        usersList.innerHTML = "<div style='text-align:center; color: red;'>Failed to load users</div>";
+    }
+}
+
+</script>
+
+</body>
+</html>
